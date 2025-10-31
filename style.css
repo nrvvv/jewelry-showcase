@@ -1,0 +1,286 @@
+/* ===== Base Styles ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #fafafa;
+  color: #222;
+  margin: 0;
+  line-height: 1.6;
+  transition: opacity 0.5s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+nav a {
+  margin: 0 10px;
+  color: #444;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+nav a:hover, nav a.active {
+  color: #bfa06a;
+  transform: translateY(-2px);
+}
+
+/* ===== Gallery Page ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.item {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s;
+}
+
+.item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.item img {
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+}
+
+.item h3, .item p {
+  padding: 0.5rem 1rem;
+}
+
+.item p {
+  color: #555;
+}
+
+/* ===== Product Page ===== */
+.product {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2rem;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.product img {
+  max-width: 400px;
+  border-radius: 12px;
+}
+
+.info {
+  max-width: 400px;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.desc {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0.6rem 1.4rem;
+  background: #bfa06a;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+  background: #a78959;
+  transform: translateY(-2px);
+}
+
+/* ===== Slider (Home Page) ===== */
+.hero-slider {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  height: 80vh;
+}
+
+.slider-container {
+  position: relative;
+  height: 100%;
+}
+
+.slide {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+  transition: transform 1s ease;
+}
+
+.slide.active img {
+  transform: scale(1.05);
+}
+
+.overlay {
+  position: absolute;
+  bottom: 15%;
+  left: 10%;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  background: rgba(0,0,0,0.3);
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  max-width: 400px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.slide.active .overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.overlay p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ===== Arrow Buttons ===== */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.3s, transform 0.3s;
+  z-index: 2;
+}
+
+.arrow:hover {
+  background: rgba(0,0,0,0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.arrow.left { left: 15px; }
+.arrow.right { right: 15px; }
+
+/* ===== Intro Section ===== */
+.intro {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: white;
+}
+
+.intro h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.intro p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: #555;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 1.2rem;
+  background: white;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .hero-slider {
+    height: 60vh;
+  }
+
+  .overlay {
+    bottom: 10%;
+    left: 5%;
+    padding: 1rem;
+    max-width: 300px;
+  }
+
+  .overlay h2 {
+    font-size: 1.5rem;
+  }
+
+  header {
+    flex-direction: column;
+  }
+}
+
+/* ===== Hero Banner (Gallery Page) ===== */
+.hero-banner {
+  text-align: center;
+  background: linear-gradient(to right, #f9f9f9, #f2f2f2);
+  padding: 4rem 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.hero-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-banner p {
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
